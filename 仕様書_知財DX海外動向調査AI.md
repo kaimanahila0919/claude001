@@ -1,8 +1,8 @@
-# 仕様書：知財DX海外動向調査AI
+# 仕様書：SaaS業界動向調査AI（知財DX含む）
 
 ## 概要
 
-知的財産（IP）分野におけるデジタルトランスフォーメーション（DX）の海外動向を自動調査・分析するAIシステム。特に「SaaSの死（Death of SaaS）」というパラダイムシフトに対して各社がどのような戦略で対抗しているかを継続的にモニタリング・レポートする。
+「SaaSの死（Death of SaaS）」というパラダイムシフトに対して、SaaS業界全体の各社がどのような戦略で対抗しているかを海外情報を中心に継続的にモニタリング・分析・レポートするAIシステム。知財（IP）分野はその中の重点観察セクターの一つとして位置づける。
 
 ---
 
@@ -14,25 +14,32 @@
 
 - 従来のSaaS：ユーザーがツールを操作して業務を行う
 - AIエージェント時代：エージェントが自律的に業務を完結させる
-- 結果：ツールとしてのSaaSの価値が相対的に低下
+- 結果：ツールとしてのSaaSの価値が相対的に低下し、ビジネスモデルの転換が迫られる
 
-### 知財DX分野への影響
+### SaaS業界全体への影響
 
-| 領域 | 従来のSaaSアプローチ | AIエージェントによる代替 |
-|------|---------------------|----------------------|
-| 特許調査 | PatSnap、Derwent等のDB検索ツール | 自然言語による先行技術調査エージェント |
-| 出願管理 | Anaqua、CPA Globalのワークフロー | 期限管理・書類生成の自動化エージェント |
-| ライセンス管理 | IP管理SaaS | 契約解析・交渉支援エージェント |
-| 侵害監視 | ブランド監視SaaS | 自律的なウェブ巡回・侵害検知エージェント |
+| 業界セクター | 代表的なSaaS | AIエージェントによる代替圧力 |
+|------------|------------|--------------------------|
+| CRM / 営業支援 | Salesforce、HubSpot | 顧客対応・商談管理エージェント |
+| HR / 採用 | Workday、Greenhouse | 採用スクリーニング・面接調整エージェント |
+| カスタマーサポート | Zendesk、Intercom | 自律的な問い合わせ対応エージェント |
+| マーケティング | Marketo、Pardot | コンテンツ生成・配信最適化エージェント |
+| 法務 / 契約 | DocuSign、Ironclad | 契約レビュー・交渉エージェント |
+| 財務 / 経理 | Expensify、Coupa | 経費処理・請求書対応エージェント |
+| 開発支援 | Jira、Linear | タスク管理・コードレビューエージェント |
+| **知財（IP）** | **Anaqua、PatSnap** | **特許調査・出願管理エージェント** |
+| セキュリティ | Splunk、CrowdStrike | 脅威検知・インシデント対応エージェント |
+| データ分析 | Tableau、Looker | 自律的なBI・レポート生成エージェント |
 
 ---
 
 ## システム目標
 
-1. 海外の知財DX動向（特許、商標、著作権分野）を定期的に収集・分析する
-2. 「SaaSの死」に対する各社（スタートアップ・大手企業・特許庁等）の対応戦略を可視化する
-3. 日本語でのサマリーレポートを生成する
-4. トレンドの変化をタイムラインで追跡する
+1. SaaS業界全体における「SaaSの死」への対応戦略を海外情報から継続的に収集・分析する
+2. セクター横断的なトレンドを可視化し、共通パターンと業界固有の動きを識別する
+3. 知財セクターを含む各業界の具体的な移行事例を追跡する
+4. 日本語でのサマリーレポートを定期生成する
+5. トレンドの変化をタイムラインで追跡し、日本企業への示唆を導出する
 
 ---
 
@@ -41,52 +48,63 @@
 ### F-01：情報収集機能
 
 - **対象ソース**
-  - ニュースサイト（TechCrunch、IAM Media、IP Watchdog 等）
+  - テック系ニュース（TechCrunch、The Information、Stratechery、a16z Blog）
+  - SaaS専門メディア（SaaStr、G2、Gartner Research）
+  - AI/エージェント動向（Import AI、The Batch、VentureBeat AI）
+  - 業界別メディア（知財：IAM Media、IP Watchdog / 法務：Above the Law 等）
+  - プレスリリース・決算レポート（各社公式サイト、SEC Filing）
   - 学術論文（arXiv、SSRN）
-  - プレスリリース（各社公式サイト）
-  - SNS（LinkedIn、X/Twitter のIP関連アカウント）
-  - 特許庁・WIPO等の公式発表
-  - VC投資動向（Crunchbase、PitchBook）
+  - SNS（LinkedIn、X/Twitter のSaaS・AI関連インフルエンサー）
+  - VC投資動向（Crunchbase、PitchBook、a16z Portfolio）
 
 - **収集頻度**：デイリー（毎朝9時に実行）
-- **対象地域**：米国、欧州、中国、韓国、イスラエル（スタートアップ集積地）
-- **対象言語**：英語（主）、中国語・韓国語（補助、翻訳して処理）
+- **対象地域**：米国（主）、欧州、イスラエル（スタートアップ集積地）、インド
+- **対象言語**：英語（主）、必要に応じて翻訳処理
 
 ### F-02：分析・分類機能
 
-- **トレンド分類タグ**
-  - `#SaaS対抗策`：既存SaaSのエージェント化・AI統合
-  - `#新興エージェント`：SaaSを置き換えるAIネイティブサービス
-  - `#APIエコノミー`：エージェント向けAPI提供への転換
-  - `#特許戦略`：AI関連特許の取得動向
-  - `#規制動向`：各国AI・知財規制の変化
-  - `#M&A`：知財AIスタートアップの買収動向
+- **業界セクタータグ**
+  - `#CRM営業` / `#HR採用` / `#カスタマーサポート` / `#マーケティング`
+  - `#法務契約` / `#財務経理` / `#開発支援` / `#知財IP`
+  - `#セキュリティ` / `#データ分析` / `#その他SaaS`
 
-- **企業カテゴリ分類**
-  - 従来型IP SaaSベンダー（Anaqua、CPA Global、Dennemeyer等）
-  - AI特化スタートアップ（Clarivate AI、Patsnap Eureka等）
-  - Big Tech（Google、Microsoft、Amazon）
-  - 特許庁・公的機関（USPTO、EPO、JPO）
+- **戦略パターンタグ**（SaaSの死への対応分類）
+  - `#エージェント統合`：自社製品へのAIエージェント機能埋め込み
+  - `#プラットフォーム化`：エージェントが使うAPIプラットフォームへの転換
+  - `#AIネイティブ競合`：既存SaaSを置き換えるエージェントファーストな新興企業
+  - `#垂直統合`：データ・ワークフローを囲い込み差別化を図る戦略
+  - `#コモディティ化対応`：価格競争・バンドル化・フリーミアム戦略
+  - `#撤退・ピボット`：SaaSモデルからの転換・サービス終了
+  - `#M&A`：AI企業の買収による機能強化
+  - `#規制動向`：各国AI規制・データ保護法の影響
+
+- **企業規模タグ**
+  - `#BigTech`（Google、Microsoft、Salesforce等）
+  - `#ユニコーン`（評価額10億ドル以上のSaaS企業）
+  - `#スタートアップ`（シリーズC以前）
+  - `#上場企業`
 
 ### F-03：レポート生成機能
 
 - **週次サマリーレポート**
-  - 主要ニュース TOP10
-  - 注目企業の動き
+  - 主要ニュース TOP10（全セクター）
+  - セクター別注目動向（表形式）
   - 投資・M&A情報
-  - 規制・政策アップデート
+  - 注目企業の戦略アップデート
 
 - **月次深堀りレポート**
-  - テーマ別詳細分析（例：「EPOのAI対応最新状況」）
-  - トレンドグラフ・ヒートマップ
-  - 日本企業への示唆
+  - 特集テーマの詳細分析（例：「Salesforceのエージェント戦略の全貌」）
+  - セクター別対応成熟度マップ
+  - トレンドの変化グラフ
+  - 日本企業・日本市場への示唆
 
 - **アラート機能**
-  - 重要度「高」のニュースはリアルタイム通知
+  - 重要度「高」のニュース（大型資金調達、主要SaaSのピボット発表等）はリアルタイム通知
 
 ### F-04：対話型Q&A機能
 
-- 「○○社のSaaS→エージェント移行戦略を教えて」等の質問に回答
+- 「Salesforceはエージェント化にどう対応しているか」等の質問に回答
+- 「HR系SaaSの対応戦略を横断比較して」等のセクター分析クエリに対応
 - 収集済みデータを基にRAG（Retrieval-Augmented Generation）で回答
 - 情報の出典URLを必ず提示
 
@@ -149,11 +167,11 @@
 ### 収集エージェント（Collector Agent）
 
 ```
-役割：指定ソースからIP/DX関連ニュースを収集
+役割：指定ソースからSaaS/AI関連ニュースをセクター横断で収集
 ツール：
-  - web_search(query, date_range)
+  - web_search(query, date_range, sector)
   - fetch_url(url)
-  - save_article(title, content, source, date, tags)
+  - save_article(title, content, source, date, sector_tags, strategy_tags)
 実行タイミング：毎日 09:00 JST
 ```
 
@@ -163,9 +181,10 @@
 役割：収集記事を分析・分類・重要度スコアリング
 ツール：
   - get_unanalyzed_articles()
-  - classify_article(article_id, tags)
+  - classify_article(article_id, sector_tags, strategy_tags)
   - score_importance(article_id, score: 1-5)
   - extract_companies(article_id)
+  - identify_strategy_pattern(article_id)  -- 戦略パターン識別
 実行タイミング：収集完了後に自動実行
 ```
 
@@ -174,8 +193,9 @@
 ```
 役割：分析済みデータからレポートを生成
 ツール：
-  - get_articles(date_range, tags, min_score)
+  - get_articles(date_range, sector_tags, strategy_tags, min_score)
   - generate_report(articles, report_type)
+  - generate_sector_comparison(sectors, date_range)  -- セクター横断比較
   - send_notification(channel, report)
 実行タイミング：週次（月曜 08:00）、月次（月初 08:00）
 ```
@@ -183,10 +203,11 @@
 ### Q&Aエージェント（Q&A Agent）
 
 ```
-役割：ユーザーの質問に収集データを基に回答
+役割：ユーザーの質問に収集データを基に回答（セクター横断分析も対応）
 ツール：
-  - vector_search(query, top_k)
+  - vector_search(query, top_k, sector_filter)
   - get_article_detail(article_id)
+  - compare_sectors(sector_list, aspect)  -- セクター比較クエリ対応
 実行タイミング：ユーザーリクエスト時
 ```
 
@@ -198,18 +219,19 @@
 
 ```sql
 CREATE TABLE articles (
-    id          TEXT PRIMARY KEY,
-    title       TEXT NOT NULL,
-    url         TEXT UNIQUE NOT NULL,
-    source      TEXT,
+    id           TEXT PRIMARY KEY,
+    title        TEXT NOT NULL,
+    url          TEXT UNIQUE NOT NULL,
+    source       TEXT,
     published_at DATETIME,
     collected_at DATETIME,
-    content     TEXT,
-    summary_ja  TEXT,           -- 日本語要約
-    importance  INTEGER,        -- 1-5
-    tags        TEXT,           -- JSON配列
-    companies   TEXT,           -- JSON配列
-    embedding_id TEXT           -- ベクトルDB参照ID
+    content      TEXT,
+    summary_ja   TEXT,            -- 日本語要約
+    importance   INTEGER,         -- 1-5
+    sector_tags  TEXT,            -- JSON配列（業界セクター）
+    strategy_tags TEXT,           -- JSON配列（戦略パターン）
+    companies    TEXT,            -- JSON配列
+    embedding_id TEXT             -- ベクトルDB参照ID
 );
 ```
 
@@ -217,52 +239,61 @@ CREATE TABLE articles (
 
 ## 調査対象：主要動向テーマ
 
-### テーマ1：SaaSベンダーのエージェント化戦略
+### テーマ1：SaaSベンダーのエージェント統合戦略（全業界横断）
 
-各社が自社SaaSをどのようにエージェント対応させているか
-- 例）Anaquaが特許管理ワークフローをAIエージェント化
-- 例）Clarivateが検索APIをエージェント向けに再設計
+各セクターの主要SaaSが自社製品をどのようにエージェント対応させているか
+- 例）Salesforce：Agentforce発表、CRMエージェントへの転換
+- 例）Zendesk：AIエージェントによるチケット自動解決
+- 例）Workday：HR業務の自律エージェント化
 
-### テーマ2：AIネイティブの知財スタートアップ
+### テーマ2：AIネイティブ競合の台頭
 
-SaaSを最初から使わないエージェントファーストなサービス
-- 例）特許調査を完全自動化するスタートアップ
-- 例）商標監視をエージェントが自律実行
+SaaSを最初から使わないエージェントファーストな新興企業の動向
+- 例）営業：AI SDR（Sales Development Rep）ツールによるSalesforceの代替脅威
+- 例）カスタマーサポート：Sierra、Decagon等によるZendeskへの挑戦
+- 例）知財：特許調査・出願管理のフルオートメーション化
 
-### テーマ3：Big Techの知財AI戦略
+### テーマ3：Big Techのプラットフォーム化戦略
 
-- Google：特許DBのAI統合、Gemini×Google Patents
-- Microsoft：Copilot×知財業務
-- Amazon：AWS上の知財AI基盤提供
+- Microsoft：Copilot Studio / Azure AI Foundry でSaaSのエージェント基盤に
+- Google：Workspace AI Agentsによる業務SaaS代替
+- Salesforce：Agentforce Platformでエージェント開発基盤の提供へ
 
-### テーマ4：特許庁・公的機関の対応
+### テーマ4：VC・投資家の見方
 
-- USPTO（米国特許商標庁）のAI活用方針
-- EPO（欧州特許庁）のAIツール導入
-- WIPO（世界知的所有権機関）のデジタル戦略
+- エージェントファースト企業への投資集中トレンド
+- 既存SaaSバリュエーションの変化
+- a16z、Sequoia等の主要VCのSaaS vs エージェント見解
 
-### テーマ5：投資・M&A動向
+### テーマ5：規制・標準化の動向
 
-- VCの知財AI投資先
-- 大手企業による知財AIスタートアップ買収
+- EU AI Act のSaaSビジネスへの影響
+- エージェント間通信プロトコルの標準化（MCP、A2A等）
+- データプライバシー規制とエージェントのデータアクセス問題
+
+### テーマ6：知財（IP）セクター詳細（重点観察領域）
+
+- 特許管理SaaS（Anaqua、CPA Global等）のAI対応状況
+- 特許調査AIスタートアップの動向
+- USPTO・EPO等公的機関のデジタル戦略
 
 ---
 
 ## 開発フェーズ
 
 ### フェーズ1（MVP）：基本収集・レポート機能
-- 収集エージェント実装
+- 収集エージェント実装（全セクター対応）
 - 週次レポート生成
 - CLIインターフェース
 
 ### フェーズ2：分析強化
-- 分析エージェント実装
-- RAGによるQ&A機能
+- 分析エージェント実装（セクター分類・戦略パターン識別）
+- RAGによるQ&A機能（セクター横断比較対応）
 - ベクトルDB統合
 
 ### フェーズ3：通知・UI整備
 - Slack通知統合
-- Webダッシュボード（オプション）
+- セクター別ダッシュボード（オプション）
 - アラート機能
 
 ---
@@ -270,9 +301,9 @@ SaaSを最初から使わないエージェントファーストなサービス
 ## 成果物
 
 1. `collector_agent.py` — 収集エージェント
-2. `analyst_agent.py` — 分析エージェント
+2. `analyst_agent.py` — 分析エージェント（セクター分類・戦略パターン識別）
 3. `reporter_agent.py` — レポート生成エージェント
-4. `qa_agent.py` — Q&Aエージェント
+4. `qa_agent.py` — Q&Aエージェント（セクター横断分析対応）
 5. `scheduler.py` — 定期実行スケジューラー
 6. `database.py` — データストア管理
 7. `config.py` — 設定管理
@@ -282,4 +313,5 @@ SaaSを最初から使わないエージェントファーストなサービス
 ---
 
 *作成日：2026-03-11*
+*最終更新：2026-03-11（スコープを知財専門からSaaS業界全体に拡張）*
 *ブランチ：claude/ip-dx-trends-research-PJVnO*
